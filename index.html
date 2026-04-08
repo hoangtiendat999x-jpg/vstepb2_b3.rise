@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> VSTEP : [TOPIC: EDUCATION]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ÉP BUỘC FONT INTER VÀ CHỮ THẲNG CHO TOÀN BỘ UI */
+        * {
+            font-family: 'Inter', sans-serif !important;
+            font-style: normal !important;
+        }
+
+        body { 
+            background-color: #f8fafc; 
+            height: 100vh; 
+            overflow: hidden; 
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .article-content, .article-content p, .article-content span { 
+            font-family: 'Inter', serif !important; 
+            line-height: 1.8; 
+            font-size: 1.2rem; 
+        }
+
+        .scroll-container { 
+            height: calc(100vh - 220px); 
+            overflow-y: auto; 
+        }
+        .scroll-container::-webkit-scrollbar { width: 6px; }
+        .scroll-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .nav-pill { 
+            transition: all 0.3s; 
+            cursor: pointer; 
+            white-space: nowrap; 
+            font-weight: 700 !important; 
+            color: #4338ca;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+        .nav-pill:hover { background-color: #f1f5f9; }
+        .nav-pill.active {
+            background-color: #5850ec !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(88, 80, 236, 0.3);
+            border-color: #5850ec !important;
+        }
+
+        .header-title { 
+            font-weight: 700 !important;
+            font-size: 1.7rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #global-submit-btn {
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            font-size: 1.3rem !important; 
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #c2410c;
+            color: white;
+            border-radius: 12px;
+            padding: 0 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        .progress-bar-fill { transition: width 0.3s ease; }
+
+        .recording-pulse { animation: pulse-red 1.5s infinite; }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+    <!-- Header -->
+    <header class="bg-[#c2410c] text-white p-4 md:px-12 flex flex-col md:flex-row justify-between items-center shrink-0 shadow-md">
+        <div class="overflow-hidden w-full md:w-auto text-center md:text-left">
+            <h1 id="main-title" class="header-title">The Value and Impact of Vocational Training</h1>
+            <p id="sub-title" class="text-orange-100 text-xs md:text-sm font-bold opacity-90 uppercase tracking-widest">READING COMPREHENSION</p>
+        </div>
+        <div class="hidden md:block">
+            <span id="header-badge" class="bg-white/20 px-5 py-1.5 rounded-full text-[12px] font-bold tracking-tighter uppercase border border-white/30"> VSTEP: LESSON 3</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white p-3 border-b border-gray-200 flex justify-center gap-3 md:gap-4 shadow-sm shrink-0 overflow-x-auto no-scrollbar">
+        <button onclick="switchLesson(0)" class="nav-pill px-6 py-2.5 rounded-full text-lg md:xl shadow-sm" id="btn-0">Từ vựng</button>
+        <button onclick="switchLesson(1)" class="nav-pill px-6 py-2.5 rounded-full text-lg md:xl shadow-sm" id="btn-1">Bài đọc số 1</button>
+        <button onclick="switchLesson(2)" class="nav-pill px-6 py-2.5 rounded-full text-lg md:xl shadow-sm" id="btn-2">Kiểm tra nói</button>
+    </nav>
+
+    <!-- Split Screen Content -->
+    <main class="flex-grow flex flex-col lg:flex-row overflow-hidden bg-white">
+        <!-- Left Column -->
+        <section class="scroll-container w-full lg:w-1/2 p-6 md:p-10 bg-white fade-in" id="left-column">
+            <div class="flex items-center gap-2 mb-6 text-orange-600 border-b-2 border-orange-50 pb-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <h3 id="left-heading" class="font-bold uppercase tracking-widest text-sm text-slate-500">Nội dung học tập</h3>
+            </div>
+            <article id="passage-content" class="article-content text-gray-700 space-y-6">
+                <!-- JS Inject -->
+            </article>
+        </section>
+
+        <!-- Resize / Drag Bar -->
+        <div id="drag-bar" class="hidden lg:flex w-2.5 bg-gray-50 hover:bg-indigo-100 cursor-col-resize items-center justify-center shrink-0 z-10 transition-colors relative border-x border-gray-200">
+            <div class="absolute w-10 h-12 bg-white border-2 border-gray-200 rounded-lg flex items-center justify-center shadow-sm text-slate-500 pointer-events-none">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 3 12 9 6"></polyline>
+                    <polyline points="15 18 21 12 15 6"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <section class="scroll-container w-full flex-1 p-6 md:p-10 bg-slate-50/50 fade-in" id="right-column">
+            <div class="flex items-center gap-2 mb-6 text-indigo-600 border-b-2 border-indigo-50 pb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                <h3 id="right-title" class="font-bold uppercase tracking-widest text-sm text-slate-500">Phần làm bài</h3>
+            </div>
+            <div id="content-box" class="space-y-12 pb-16">
+                <!-- JS Inject -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="shrink-0 bg-white border-t p-4 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6 shadow-inner relative z-20">
+        <!-- Input Mode -->
+        <div id="input-area" class="flex flex-col md:flex-row items-center gap-6 w-full md:w-auto">
+            <div class="flex flex-col w-full md:w-auto">
+                <input type="text" id="user-name" oninput="autoSaveProgress()" class="w-full md:w-[480px] p-4 border-2 border-orange-200 rounded-xl text-center font-bold text-xl outline-none focus:border-orange-500 shadow-sm" placeholder="HỌ VÀ TÊN CỦA BẠN...">
+                <span id="name-error" class="hidden text-red-500 text-sm font-bold mt-1 text-center">VUI LÒNG NHẬP HỌ VÀ TÊN TRƯỚC KHI NỘP!</span>
+            </div>
+            <!-- Disabled ban đầu, sẽ mờ đi -->
+            <div class="flex flex-col items-center">
+                <button id="global-submit-btn" onclick="handleGlobalSubmit()" disabled class="w-full md:w-auto px-16 shadow-lg uppercase opacity-50 cursor-not-allowed transition-all duration-300">
+                    Nộp Toàn Bộ Bài Làm
+                </button>
+                <span id="submit-hint" class="text-[12px] text-slate-400 mt-2 font-medium italic">* Vui lòng hoàn thành Bài tập Từ vựng và 8 câu Bài đọc để nộp bài</span>
+            </div>
+        </div>
+        
+        <!-- Score Mode (Hidden by default) -->
+        <div id="result-status" class="hidden w-full flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-slate-600 font-medium px-6 py-3 bg-slate-100 rounded-xl shadow-inner border border-slate-200 text-center w-full md:w-auto">
+                Học viên: <strong id="display-user-name" class="text-slate-800 text-lg uppercase tracking-wide">BẠN</strong>
+            </div>
+            <div class="bg-[#4f46e5] text-white px-10 py-4 rounded-xl shadow-lg flex items-center justify-center font-bold text-xl md:text-[1.35rem] uppercase tracking-wider w-full md:w-auto">
+                ĐIỂM SỐ CỦA HỌC SINH: <span id="display-score" class="ml-3 text-[#fde047] text-2xl"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS MODULE (FIREBASE + LOGIC) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Gắn biến global cho HTML onclick
+        window.switchLesson = switchLesson;
+        window.handleGlobalSubmit = handleGlobalSubmit;
+        window.initFlashGame = initFlashGame;
+        window.startRound = startRound;
+        window.handleFlashOptionClick = handleFlashOptionClick;
+        window.toggleSpeakingRecord = toggleSpeakingRecord;
+        window.handleRadioChange = handleRadioChange;
+        window.autoSaveProgress = autoSaveProgress;
+        window.playAudio = function(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Trình duyệt của bạn không hỗ trợ tính năng phát âm thanh.");
+            }
+        };
+
+        let isGlobalSubmitted = false;
+        let isTeacherView = false; 
+        let currentLessonIndex = 0;
+
+        // Firebase Auth & Config
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        let app, auth, db;
+        let user = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'vstep-b2-app';
+
+        if (firebaseConfig) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        }
+
+        // Dữ liệu bài học
+        let flashGame = {
+            state: 'start', words: [], allWordsPool: [], round: 1, limits: [25, 25, 30], 
+            globalIndex: 0, wordsInCurrentRound: 0, timer: null, timeout: null, 
+            timeLeft: 4, currentOptions: [], selectedOptionIndex: -1, isRevealed: false 
+        };
+
+        let speakingTest = {
+            questionsList: [
+                "Which skill do people learn at school?", "Do you think education is important?", "Do you join club at school? Why?",
+                "What are you studying?", "Do you enjoy learning new things?", "Why are you learning English?",
+                "What do you find most difficult when studying English?", "How do you practice English in your daily life?",
+                "What is your favorite subject, and why?", "How has your favorite subject influenced your life?",
+                "When and Where do you usually read books?", "What do people usually do in a park?", "What kind of books do you like to read?",
+                "Did you like reading when you were a child?", "Do you prefer reading printed books or e-books?",
+                "Do you prefer to read local news or international news?", "Do you often go to the library? On which occasions?",
+                "What do people usually do in the library?", "Do you prefer studying at home or in the library?", "Do you think libraries are important?",
+                "Have you ever taken an online course?", "Do you enjoy learning online? Why or why not?", "What is a disadvantage of online learning?",
+                "What is your favorite activity at school?", "Did you take part in any clubs at school?", "Do you participate in any extracurricular activities?",
+                "Do you think school activities are important? Why?", "What are the benefits of joining extracurricular activities?",
+                "What is your most memorable moment at school?", "Is there any school memory that always makes you laugh?",
+                "Do you still keep in touch with your old school friends?", "Do you have a close friend?",
+                "Did you meet your best friend at school or somewhere else?", "Do you think friends are important in life?"
+            ],
+            sessions: [], activeSessionIndex: -1, timerId: null, recognition: null
+        };
+
+        const lessons = [
+            {
+                type: "vocabulary", title: "VOCABULARY LIST", sub: "VOCABULARY PREPARATION",
+                words: [
+                    { w: "Valuable", p: "/ˈvæljuəbl/", pos: "adj", m: "có giá trị", ex: "This experience is highly valuable for your future career." },
+                    { w: "Impact", p: "/ˈɪmpækt/", pos: "n", m: "sự tác động", ex: "Technology has a huge impact on our daily lives." },
+                    { w: "Vocational", p: "/vəʊˈkeɪʃənəl/", pos: "adj", m: "thuộc nghề nghiệp, hướng nghiệp", ex: "He attends a vocational school to learn mechanics." },
+                    { w: "Critical", p: "/ˈkrɪtɪkəl/", pos: "adj", m: "quan trọng", ex: "It is critical to follow the safety instructions." },
+                    { w: "Key", p: "/kiː/", pos: "adj", m: "quan trọng", ex: "Education is a key factor in achieving success." },
+                    { w: "Crucial", p: "/ˈkruːʃəl/", pos: "adj", m: "quan trọng", ex: "Teamwork is crucial for completing this project." },
+                    { w: "Essential", p: "/ɪˈsenʃəl/", pos: "adj", m: "cần thiết", ex: "Good communication skills are essential for this job." },
+                    { w: "Modern", p: "/ˈmɒdən/", pos: "adj", m: "hiện đại", ex: "We use modern equipment to increase productivity." },
+                    { w: "System", p: "/ˈsɪstəm/", pos: "n", m: "hệ thống", ex: "The new education system brings many benefits." },
+                    { w: "Academic", p: "/ˌækəˈdemɪk/", pos: "adj", m: "thuộc học thuật", ex: "She has an impressive academic record." },
+                    { w: "Route", p: "/ruːt/", pos: "n", m: "con đường, lộ trình", ex: "Vocational training is an alternative route to success." },
+                    { w: "Focus on", p: "/ˈfəʊkəs ɒn/", pos: "v", m: "tập trung vào", ex: "You should focus on improving your English skills." },
+                    { w: "Provide", p: "/prəˈvaɪd/", pos: "v", m: "cung cấp", ex: "The course provides students with practical knowledge." },
+                    { w: "Practical", p: "/ˈpræktɪkəl/", pos: "adj", m: "thực tế", ex: "They offer practical training for young workers." },
+                    { w: "Specialized", p: "/ˈspeʃəlaɪzd/", pos: "adj", m: "chuyên môn, chuyên biệt", ex: "This job requires specialized technical skills." },
+                    { w: "Applicable", p: "/əˈplɪkəbəl/", pos: "adj", m: "có thể áp dụng được", ex: "These skills are applicable in many different industries." },
+                    { w: "Industry", p: "/ˈɪndəstri/", pos: "n", m: "ngành công nghiệp, lĩnh vực", ex: "The tourism industry is growing rapidly." },
+                    { w: "Sector", p: "/ˈsektə/", pos: "n", m: "lĩnh vực, ngành", ex: "He works in the financial sector." },
+                    { w: "Gateway", p: "/ˈɡeɪtweɪ/", pos: "n", m: "con đường dẫn tới, cánh cửa mở ra", ex: "Education is a gateway to a better future." },
+                    { w: "Healthcare", p: "/ˈhelθkeə/", pos: "n", m: "chăm sóc sức khỏe", ex: "The government is investing more in healthcare." },
+                    { w: "Construction", p: "/kənˈstrʌkʃən/", pos: "n", m: "sự xây dựng", ex: "The construction of the new bridge will finish next year." },
+                    { w: "Information technology", p: "/ˌɪnfəˈmeɪʃən tekˈnɒlədʒi/", pos: "n", m: "công nghệ thông tin", ex: "She is studying information technology at university." },
+                    { w: "Hospitality", p: "/ˌhɒspɪˈtæləti/", pos: "n", m: "ngành dịch vụ khách sạn, du lịch", ex: "He has years of experience working in hospitality." },
+                    { w: "Form", p: "/fɔːm/", pos: "n", m: "hình thức", ex: "Swimming is an excellent form of exercise." },
+                    { w: "Hands-on", p: "/ˌhændz ˈɒn/", pos: "adj", m: "thực hành trực tiếp", ex: "The program gives students hands-on experience." },
+                    { w: "Approach", p: "/əˈprəʊtʃ/", pos: "n", m: "phương pháp", ex: "We need a new approach to solve this problem." },
+                    { w: "Compared to", p: "/kəmˈpeəd tuː/", pos: "prep", m: "so với", ex: "This phone is cheap compared to that one." },
+                    { w: "Combat", p: "/ˈkɒmbæt/", pos: "v", m: "chống lại", ex: "The government is taking steps to combat unemployment." },
+                    { w: "Unemployment", p: "/ˌʌnɪmˈplɔɪmənt/", pos: "n", m: "sự thất nghiệp", ex: "The unemployment rate has dropped this year." },
+                    { w: "Employment", p: "/ɪmˈplɔɪmənt/", pos: "n", m: "việc làm", ex: "He is looking for full-time employment." },
+                    { w: "Professional", p: "/prəˈfeʃənəl/", pos: "n", m: "nghề nghiêp", ex: "She is a highly trained medical professional." },
+                    { w: "Employer", p: "/ɪmˈplɔɪə/", pos: "n", m: "nhà tuyển dụng", ex: "His employer allows him to work from home." },
+                    { w: "Graduate", p: "/ˈɡrædʒuət/", pos: "n", m: "sinh viên tốt nghiệp", ex: "He is a recent university graduate." },
+                    { w: "Curriculum", p: "/kəˈrɪkjələm/", pos: "n", m: "chương trình học", ex: "Coding has been added to the school curriculum." },
+                    { w: "Equip", p: "/ɪˈkwɪp/", pos: "v", m: "trang bị", ex: "The course will equip you with vital communication skills." },
+                    { w: "Marketable", p: "/ˈmɑːkɪtəbl/", pos: "adj", m: "có giá trị trên thị trường lao động", ex: "Learning to code gives you highly marketable skills." },
+                    { w: "More likely to", p: "/mɔː ˈlaɪkli tuː/", pos: "adj phrase", m: "có khả năng (làm điều gì)", ex: "You are more likely to succeed if you prepare well." },
+                    { w: "Stable", p: "/ˈsteɪbəl/", pos: "adj", m: "ổn định", ex: "Everyone wants to find a stable job with a good salary." },
+                    { w: "Moreover", p: "/mɔːˈrəʊvə/", pos: "adv", m: "hơn nữa", ex: "The rent is cheap; moreover, the location is great." },
+                    { w: "Address", p: "/əˈdres/", pos: "v", m: "giải quyết", ex: "We must address this issue immediately." },
+                    { w: "Skills gap", p: "/ˈskɪlz ɡæp/", pos: "n", m: "khoảng thiếu hụt kỹ năng", ex: "There is a growing skills gap in the tech industry." },
+                    { w: "Require", p: "/rɪˈkwaɪə/", pos: "v", m: "yêu cầu", ex: "This position requires advanced math skills." },
+                    { w: "Technical", p: "/ˈteknɪkəl/", pos: "adj", m: "thuộc kỹ thuật", ex: "He has strong technical knowledge in engineering." },
+                    { w: "Expertise", p: "/ˌekspɜːˈtiːz/", pos: "n", m: "kiến thức chuyên môn", ex: "We hired her for her financial expertise." },
+                    { w: "Witness", p: "/ˈwɪtnəs/", pos: "v", m: "chứng kiến", ex: "We have witnessed a rapid change in technology." },
+                    { w: "Rapid", p: "/ˈræpɪd/", pos: "adj", m: "nhanh chóng", ex: "There has been rapid growth in online sales." },
+                    { w: "Growth", p: "/ɡrəʊθ/", pos: "n", m: "sự phát triển", ex: "The company has seen steady economic growth." },
+                    { w: "Demand", p: "/dɪˈmɑːnd/", pos: "n", m: "nhu cầu", ex: "There is high demand for new apartments in the city." },
+                    { w: "High-demand", p: "/ˌhaɪ dɪˈmɑːnd/", pos: "adj", m: "có nhu cầu cao", ex: "Nursing is currently a high-demand profession." },
+                    { w: "Skilled", p: "/skɪld/", pos: "adj", m: "có tay nghề", ex: "We are looking for skilled workers to join our team." },
+                    { w: "Workforce", p: "/ˈwɜːkfɔːs/", pos: "n", m: "lực lượng lao động", ex: "Women make up nearly half of the workforce." },
+                    { w: "Capable of", p: "/ˈkeɪpəbəl əv/", pos: "adj phrase", m: "có khả năng", ex: "She is perfectly capable of managing this project alone." },
+                    { w: "Meet a demand", p: "/miːt/", pos: "v", m: "đáp ứng một nhu cầu", ex: "The factory increased production to meet the demand." },
+                    { w: "Numerous", p: "/ˈnjuːmərəs/", pos: "adj", m: "nhiều", ex: "He has won numerous awards for his research." },
+                    { w: "Face criticism", p: "/feɪs ˈkrɪtɪsɪzəm/", pos: "v phrase", m: "đối mặt với sự chỉ trích", ex: "The manager had to face criticism for his poor decision." },
+                    { w: "Perceive", p: "/pəˈsiːv/", pos: "v", m: "nhìn nhận", ex: "People often perceive things in very different ways." },
+                    { w: "Prestigious", p: "/preˈstɪdʒəs/", pos: "adj", m: "danh giá", ex: "Harvard is considered a very prestigious university." },
+                    { w: "University degree", p: "/ˌjuːnɪˈvɜːsəti dɪˈɡriː/", pos: "n", m: "bằng đại học", ex: "You usually need a university degree to apply for this job." },
+                    { w: "Argue", p: "/ˈɑːɡjuː/", pos: "v", m: "cho rằng, tranh luận", ex: "Some experts argue that the new policy is unfair." },
+                    { w: "Broader", p: "/ˈbrɔːdə/", pos: "adj", m: "rộng hơn", ex: "We need to take a broader perspective on this issue." },
+                    { w: "Versatility", p: "/ˌvɜːsəˈtɪləti/", pos: "n", m: "tính linh hoạt, đa dạng", ex: "Her versatility makes her a highly valuable employee." },
+                    { w: "However", p: "/haʊˈevə/", pos: "adv", m: "tuy nhiên", ex: "It's expensive; however, the quality is excellent." },
+                    { w: "Perception", p: "/pəˈsepʃən/", pos: "n", m: "nhận thức", ex: "Public perception of the brand is very positive." },
+                    { w: "Gradually", p: "/ˈɡrædʒuəli/", pos: "adv", m: "dần dần", ex: "The economic situation is gradually improving." },
+                    { w: "In fact", p: "/ɪn fækt/", pos: "adv phrase", m: "thực tế là", ex: "He doesn't hate you; in fact, he really likes you." },
+                    { w: "Clear path", p: "/klɪə pɑːθ/", pos: "n", m: "con đường rõ ràng", ex: "Vocational training offers a clear path to employment." },
+                    { w: "Long-term", p: "/ˌlɒŋ ˈtɜːm/", pos: "adj", m: "lâu dài", ex: "We need a solid long-term strategy for our business." },
+                    { w: "Prospect", p: "/ˈprɒspekt/", pos: "n", m: "triển vọng", ex: "The job has excellent promotion prospects for young staff." },
+                    { w: "Including", p: "/ɪnˈkluːdɪŋ/", pos: "prep", m: "bao gồm", ex: "The total price is $100, including taxes and fees." },
+                    { w: "Potential", p: "/pəˈtenʃəl/", pos: "n", m: "tiềm năng", ex: "She has the potential to become a great leader." },
+                    { w: "Advancement", p: "/ədˈvɑːnsmənt/", pos: "n", m: "sự thăng tiến (nghề), sự tiến bộ (công nghệ)", ex: "The company offers good opportunities for career advancement." },
+                    { w: "High salary", p: "/ˌhaɪə ˈsæləri/", pos: "n", m: "mức lương cao", ex: "Experienced engineers usually earn a very high salary." },
+                    { w: "Constant", p: "/ˈkɒnstənt/", pos: "adj", m: "liên tục", ex: "The machine makes a constant humming noise." },
+                    { w: "Evolution", p: "/ˌiːvəˈluːʃən/", pos: "n", m: "sự phát triển, tiến hóa", ex: "The evolution of mobile phones has been amazing." },
+                    { w: "Continuously", p: "/kənˈtɪnjuəsli/", pos: "adv", m: "liên tục", ex: "The company's software is continuously updated to fix bugs." },
+                    { w: "Adapt", p: "/əˈdæpt/", pos: "v", m: "thích nghi, điều chỉnh", ex: "It's important to adapt to changes in the market quickly." },
+                    { w: "Emerging", p: "/ɪˈmɜːdʒɪŋ/", pos: "adj", m: "mới nổi", ex: "Vietnam is considered a rapidly emerging market." },
+                    { w: "Trend", p: "/trend/", pos: "n", m: "xu hướng", ex: "There is a growing trend towards remote working." },
+                    { w: "Incorporate", p: "/ɪnˈkɔːpəreɪt/", pos: "v", m: "kết hợp, đưa vào", ex: "We will incorporate your feedback into the final design." },
+                    { w: "Latest", p: "/ˈleɪtɪst/", pos: "adj", m: "mới nhất", ex: "Have you read the latest news about the economy?" },
+                    { w: "Innovation", p: "/ˌɪnəˈveɪʃən/", pos: "n", m: "sự đổi mới", ex: "Innovation is the key to business growth and success." },
+                    { w: "Ensure", p: "/ɪnˈʃʊə/", pos: "v", m: "đảm bảo", ex: "Please ensure that all windows and doors are locked." },
+                    { w: "Remain", p: "/rɪˈmeɪn/", pos: "v", m: "duy trì, vẫn", ex: "Despite the crisis, prices in the market remain stable." },
+                    { w: "Competitive", p: "/kəmˈpetətɪv/", pos: "adj", m: "cạnh tranh", ex: "The company offers highly competitive salaries for new staff." },
+                    { w: "Ever-changing", p: "/ˌevə ˈtʃeɪndʒɪŋ/", pos: "adj", m: "luôn thay đổi", ex: "The tech industry is a fast and ever-changing landscape." },
+                    { w: "Job market", p: "/dʒɒb ˈmɑːkɪt/", pos: "n", m: "thị trường việc làm", ex: "The job market is very tough for new graduates right now." },
+                    { w: "Future-proof", p: "/ˌfjuːtʃə ˈpruːf/", pos: "adj", m: "có khả năng thích ứng với tương lai", ex: "Learning digital skills is a great way to future-proof your career." },
+                    { w: "Investment", p: "/ɪnˈvestmənt/", pos: "n", m: "sự đầu tư", ex: "Education is often the best investment for the future." },
+                    { w: "Alike", p: "/əˈlaɪk/", pos: "adv", m: "như nhau, đều vậy", ex: "The new design was highly praised by students and teachers alike." }
+                ]
+            },
+            {
+                type: "mcq", title: "The Value and Impact of Vocational Training", sub: "READING COMPREHENSION",
+                content: [
+                    "Vocational education plays a critical role in modern education systems around the world. Unlike traditional academic routes, it focuses on providing students with practical skills and specialized knowledge that are directly applicable in various industries. For many students, vocational education serves as a gateway to careers in high-demand fields such as healthcare, construction, information technology, and hospitality. <u><b>This form of education</b></u> offers students a more <b>hands-on</b> approach compared to traditional academic programs.",
+                    "One of the key benefits of vocational education is its ability to combat unemployment. <u><b>By equipping students with marketable skills, they are more likely to find stable employment.</b></u> Moreover, vocational education plays a crucial role in addressing the skills gap in industries that require specialized technical expertise. For example, sectors like healthcare and technology have witnessed rapid growth in demand for skilled professionals, and vocational programs are essential in producing a workforce capable of meeting this need.",
+                    "Despite its numerous advantages, vocational education often faces criticism for being perceived as less <u><b>prestigious</b></u> than a university degree. Some people argue that academic degrees offer broader career opportunities and greater versatility. However, this perception is gradually changing as more people recognize the value of vocational training. In fact, vocational education not only provides a clear path to employment but also offers long-term career prospects, including the potential for career advancement and higher salaries.",
+                    "With the constant evolution of technology, vocational education programs are continuously adapting to prepare students for emerging industries and trends. By incorporating the latest technologies and innovations into their curricula, vocational programs ensure that their graduates remain competitive in an ever-changing job market, making vocational education a valuable and future-proof investment for both students and employers alike."
+                ],
+                questions: [
+                    { 
+                        q: "Which of the following is NOT mentioned as a field for vocational education?", 
+                        options: ["healthcare", "construction", "IT", "law"], 
+                        ans: "D", 
+                        exp: `<ul class="list-disc pl-5 space-y-1.5 mb-2 text-slate-800"><li>A, B, C: Đều được nhắc trực tiếp trong đoạn 1: <i>“healthcare, construction, information technology, and hospitality”</i></li><li>D: <b>law</b> &rarr; <b>KHÔNG xuất hiện</b> trong bài</li></ul><p class="font-medium text-slate-800 ml-5 mt-1 flex items-center gap-2">👉 Chọn D</p>` 
+                    },
+                    { 
+                        q: "The word prestigious in paragraph 3 is OPPOSITE in meaning to:", 
+                        options: ["unimportant", "expensive", "traditional", "valuable"], 
+                        ans: "A", 
+                        exp: `<ul class="list-disc pl-5 space-y-1.5 mb-2 text-slate-800"><li>“prestigious” = có uy tín, danh giá</li><li>Từ trái nghĩa = <b>không quan trọng / không có giá trị</b></li><li>A đúng: unimportant = không quan trọng</li><li>B (expensive): không liên quan</li><li>C (traditional): không phải nghĩa đối lập</li><li>D (valuable): gần nghĩa, không phải trái nghĩa</li></ul><p class="font-medium text-slate-800 ml-5 mt-1 flex items-center gap-2">👉 Chọn A</p>` 
+                    },
+                    { 
+                        q: "The word This form of education in paragraph 1 refers to:", 
+                        options: ["a modern education system", "traditional academic programs", "vocational education", "practical education"], 
+                        ans: "C", 
+                        exp: `<ul class="list-disc pl-5 space-y-1.5 mb-2 text-slate-800"><li>Câu trước: <i>“Vocational education plays a critical role...”</i></li><li>“This form of education” &rarr; thay thế cho <b>vocational education</b></li><li>Không thể là B vì đang so sánh với traditional programs</li></ul><p class="font-medium text-slate-800 ml-5 mt-1 flex items-center gap-2">👉 Chọn C</p>` 
+                    },
+                    { 
+                        q: "The word hands-on in paragraph 1 could be best replaced by:", 
+                        options: ["special", "theoretical", "practical", "unnecessary"], 
+                        ans: "C", 
+                        exp: `<ul class="list-disc pl-5 space-y-1.5 mb-2 text-slate-800"><li>“hands-on” = học bằng thực hành</li><li>A (special): sai nghĩa</li><li>B (theoretical): trái nghĩa</li><li>C (practical): <b>đúng nghĩa trực tiếp</b></li><li>D (unnecessary): không liên quan</li></ul><p class="font-medium text-slate-800 ml-5 mt-1 flex items-center gap-2">👉 Chọn C</p>` 
+                    },
+                    { 
+                        q: "Which of the following best paraphrases the underlined sentence in paragraph 2?", 
+                        options: ["Teaching students practical skills ensures they will always have high-paying jobs.", "Providing students with employable skills increases their chances of securing stable jobs.", "Students will find jobs easily if they focus on theoretical knowledge rather than marketable skills.", "Giving students marketable skills guarantees they will never face unemployment."], 
+                        ans: "B", 
+                        exp: `<p class="mb-2 text-slate-800">Câu gốc: <i>“By equipping students with marketable skills, they are more likely to find stable employment.”</i></p><ul class="list-disc pl-5 space-y-1.5 mb-2 text-slate-800"><li>A: “always high-paying jobs” &rarr; sai (không có “always”, không nói lương cao)</li><li>B: “increases their chances of securing stable jobs” &rarr; <b>paraphrase chính xác “more likely”</b></li><li>C: nói ngược (theoretical knowledge) &rarr; sai</li><li>D: “guarantees” &rarr; quá tuyệt đối &rarr; sai</li></ul><p class="font-medium text-slate-800 ml-5 mt-1 flex items-center gap-2">👉 Chọn B</p>` 
+                    },
+                    { 
+                        q: "Which of the following is TRUE according to the passage?", 
+                        options: ["Vocational education is always more prestigious than university education.", "Vocational education is increasingly being recognized for its value.", "Only academic education can provide stable employment.", "Vocational education does not offer career advancement."], 
+                        ans: "B", 
+                        exp: `<ul class="list-disc pl-5 space-y-1.5 mb-2 text-slate-800"><li>A: “always more prestigious” &rarr; sai (đoạn 3 nói bị coi là kém hơn)</li><li>B: <i>“this perception is gradually changing”</i> &rarr; <b>đang được công nhận hơn</b> &rarr; đúng</li><li>C: sai (vocational cũng giúp có việc)</li><li>D: sai (“career advancement” được nhắc rõ)</li></ul><p class="font-medium text-slate-800 ml-5 mt-1 flex items-center gap-2">👉 Chọn B</p>` 
+                    },
+                    { 
+                        q: "In which paragraph does the writer mention the benefits of vocational education in the job market?", 
+                        options: ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], 
+                        ans: "B", 
+                        exp: `<ul class="list-disc pl-5 space-y-1.5 mb-2 text-slate-800"><li>Đoạn 2 nói về:<ul class="list-[circle] pl-6 mt-1 space-y-1"><li>giảm thất nghiệp</li><li>đáp ứng nhu cầu thị trường</li><li class="list-none -ml-6 mt-2 flex items-center gap-2">👉 Đây chính là <b>lợi ích trong job market</b></li><li class="list-none -ml-6 mt-1 flex items-center gap-2">👉 Chọn B</li></ul></li></ul>` 
+                    },
+                    { 
+                        q: "In which paragraph does the writer discuss the changing nature of vocational education?", 
+                        options: ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], 
+                        ans: "D", 
+                        exp: `<ul class="list-disc pl-5 space-y-2 text-slate-800"><li><b>A (Paragraph 1)</b><br>&rarr; Chỉ giới thiệu khái niệm + đặc điểm (<i>“practical skills”</i>, <i>“hands-on approach”</i>)<br>&rarr; <b>KHÔNG nói về sự thay đổi</b><br><span class="text-red-500 flex items-center gap-1 font-medium mt-1">❌ Loại</span></li><li><b>B (Paragraph 2)</b><br>&rarr; Nói về lợi ích: giảm thất nghiệp, đáp ứng nhu cầu thị trường<br>&rarr; <b>Không đề cập sự phát triển hay thay đổi theo thời gian</b><br><span class="text-red-500 flex items-center gap-1 font-medium mt-1">❌ Loại</span></li><li><b>C (Paragraph 3)</b><br>&rarr; Nói về <b>quan điểm xã hội đang thay đổi</b> (<i>“this perception is gradually changing”</i>)<br>&rarr; Nhưng đây là <b>thay đổi trong nhận thức</b>, KHÔNG phải bản thân chương trình giáo dục<br><span class="text-red-500 flex items-center gap-1 font-medium mt-1">❌ Bẫy dễ chọn</span></li><li><b>D (Paragraph 4)</b><br>&rarr; <i>“vocational education programs are continuously adapting...”</i><br>&rarr; <i>“incorporating the latest technologies...”</i><br>&rarr; Đây là <b>thay đổi trực tiếp của chương trình đào tạo</b><br><span class="text-green-600 flex items-center gap-1 font-medium mt-1">✅ Chính xác</span></li></ul>` 
+                    }
+                ],
+                studentAnswers: new Array(8).fill(null)
+            },
+            {
+                type: "speaking", title: "SPEAKING SECTION", sub: "SPEAKING PREPARATION",
+                content: `
+                    <div class="space-y-10">
+                        <div class="border-b-2 border-indigo-100 pb-4 mb-6">
+                            <h2 class="text-3xl font-extrabold text-indigo-900 mb-2">Speaking Part 1</h2>
+                            <p class="text-xl font-medium text-orange-600">Topic: Education</p>
+                        </div>
+                        <div><h3 class="text-[1.35rem] font-bold text-slate-800 mb-3 bg-slate-100 inline-block px-4 py-1 rounded-lg">Study:</h3><ul class="list-disc pl-6 space-y-2.5 text-[1.15rem] text-slate-700"><li>Which skill do people learn at school?</li><li>Do you think education is important?</li><li>Do you join club at school? Why?</li><li>What are you studying?</li><li>Do you enjoy learning new things?</li></ul></div>
+                        <div><h3 class="text-[1.35rem] font-bold text-slate-800 mb-3 bg-slate-100 inline-block px-4 py-1 rounded-lg">Studying English:</h3><ul class="list-disc pl-6 space-y-2.5 text-[1.15rem] text-slate-700"><li>Why are you learning English?</li><li>What do you find most difficult when studying English?</li><li>How do you practice English in your daily life?</li></ul></div>
+                        <div><h3 class="text-[1.35rem] font-bold text-slate-800 mb-3 bg-slate-100 inline-block px-4 py-1 rounded-lg">Subject:</h3><ul class="list-disc pl-6 space-y-2.5 text-[1.15rem] text-slate-700"><li>What is your favorite subject, and why?</li><li>How has your favorite subject influenced your life?</li></ul></div>
+                        <div><h3 class="text-[1.35rem] font-bold text-slate-800 mb-3 bg-slate-100 inline-block px-4 py-1 rounded-lg">Book:</h3><ul class="list-disc pl-6 space-y-2.5 text-[1.15rem] text-slate-700"><li>When and Where do you usually read books?</li><li>What do people usually do in a park?</li><li>What kind of books do you like to read?</li><li>Did you like reading when you were a child?</li><li>Do you prefer reading printed books or e-books?</li><li>Do you prefer to read local news or international news?</li></ul></div>
+                        <div><h3 class="text-[1.35rem] font-bold text-slate-800 mb-3 bg-slate-100 inline-block px-4 py-1 rounded-lg">Library:</h3><ul class="list-disc pl-6 space-y-2.5 text-[1.15rem] text-slate-700"><li>Do you often go to the library? On which occasions?</li><li>What do people usually do in the library?</li><li>Do you prefer studying at home or in the library?</li><li>Do you think libraries are important?</li></ul></div>
+                        <div><h3 class="text-[1.35rem] font-bold text-slate-800 mb-3 bg-slate-100 inline-block px-4 py-1 rounded-lg">Online learning:</h3><ul class="list-disc pl-6 space-y-2.5 text-[1.15rem] text-slate-700"><li>Have you ever taken an online course?</li><li>Do you enjoy learning online? Why or why not?</li><li>What is a disadvantage of online learning?</li></ul></div>
+                        <div><h3 class="text-[1.35rem] font-bold text-slate-800 mb-3 bg-slate-100 inline-block px-4 py-1 rounded-lg">School Activities:</h3><ul class="list-disc pl-6 space-y-2.5 text-[1.15rem] text-slate-700"><li>What is your favorite activity at school?</li><li>Did you take part in any clubs at school?</li><li>Do you participate in any extracurricular activities? Why or why not?</li><li>Do you think school activities are important? Why?</li><li>What are the benefits of joining extracurricular activities?</li></ul></div>
+                    </div>
+                `
+            }
+        ];
+
+        // KHỞI TẠO FIREBASE & DATA
+        const initAuth = async () => {
+            if (!auth) return;
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+        };
+
+        // LƯU NGẦM QUÁ TRÌNH LÀM BÀI (AUTO-SAVE)
+        async function autoSaveProgress() {
+            if (!user || !db || isGlobalSubmitted || isTeacherView) return;
+            const nameInput = document.getElementById('user-name');
+            const userName = nameInput ? nameInput.value.trim() : "";
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'submissions', 'vstep-b2');
+                await setDoc(docRef, {
+                    userName: userName,
+                    studentAnswers: lessons[1].studentAnswers,
+                    speakingSessions: speakingTest.sessions,
+                    flashGameState: flashGame.state,
+                    isSubmitted: false,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch(e) {
+                console.error("Auto-save error", e);
+            }
+        }
+
+        // KIỂM TRA ĐIỀU KIỆN ĐỂ KÍCH HOẠT NÚT NỘP BÀI
+        function checkCompletion() {
+            if (isGlobalSubmitted || isTeacherView) return;
+            const submitBtn = document.getElementById('global-submit-btn');
+            const submitHint = document.getElementById('submit-hint');
+            if (!submitBtn) return;
+
+            // Kiểm tra Bài Đọc (Tất cả 8 câu phải được chọn đáp án)
+            const readingComplete = lessons[1].studentAnswers.every(ans => ans !== null && ans !== "");
+            
+            // Kiểm tra Từ vựng (Game phải ở trạng thái finished)
+            const vocabComplete = flashGame.state === 'finished';
+
+            if (readingComplete && vocabComplete) {
+                // Sáng nút nộp bài
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                submitBtn.classList.add('hover:bg-[#9a3412]', 'hover:scale-105');
+                if(submitHint) submitHint.classList.add('hidden'); // Ẩn ghi chú khi đủ điều kiện
+            } else {
+                // Vẫn đang làm -> Mờ đi, không nộp được
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                submitBtn.classList.remove('hover:bg-[#9a3412]', 'hover:scale-105');
+                if(submitHint) {
+                    submitHint.classList.remove('hidden'); // Hiện ghi chú
+                    submitHint.innerText = "* Vui lòng hoàn thành Bài tập Từ vựng và 8 câu Bài đọc để nộp bài";
+                }
+            }
+        }
+
+        // TẢI BÀI LÀM CỦA HỌC SINH (CHẾ ĐỘ GIÁO VIÊN QUA LINK CHIA SẺ)
+        async function loadSharedSubmission(shareId) {
+            if (!db) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'submissions', shareId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    
+                    isGlobalSubmitted = true;
+                    isTeacherView = true;
+
+                    const nameInput = document.getElementById('user-name');
+                    if(nameInput) nameInput.value = data.userName || "Học viên";
+                    
+                    if (data.studentAnswers) {
+                        lessons[1].studentAnswers = data.studentAnswers;
+                    }
+                    if (data.speakingSessions) {
+                        speakingTest.sessions = data.speakingSessions;
+                    }
+                    if (data.flashGameState) {
+                        flashGame.state = data.flashGameState;
+                    }
+
+                    // Đổi title Badge cho rõ ràng
+                    const badge = document.getElementById('header-badge');
+                    if (badge) {
+                        badge.innerText = "CHẾ ĐỘ GIÁO VIÊN CHẤM BÀI";
+                        badge.classList.remove('bg-white/20', 'border-white/30');
+                        badge.classList.add('bg-green-500', 'border-green-400');
+                    }
+
+                    renderView();
+                } else {
+                    alert("Đường link bài làm này không tồn tại hoặc đã bị xóa!");
+                    initSpeakingTest();
+                    renderView();
+                }
+            } catch(e) {
+                console.error("Error loading shared submission", e);
+                alert("Đã xảy ra lỗi khi tải bài làm.");
+                initSpeakingTest();
+                renderView();
+            }
+        }
+
+        async function loadSubmission() {
+            if (!user || !db) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'submissions', 'vstep-b2');
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    
+                    const nameInput = document.getElementById('user-name');
+                    if(nameInput) nameInput.value = data.userName || "";
+                    
+                    if (data.studentAnswers) {
+                        lessons[1].studentAnswers = data.studentAnswers;
+                    }
+                    if (data.speakingSessions && data.speakingSessions.length === 3) {
+                        speakingTest.sessions = data.speakingSessions;
+                    } else {
+                        initSpeakingTest();
+                    }
+                    if (data.flashGameState) {
+                        flashGame.state = data.flashGameState;
+                    }
+
+                    if (data.isSubmitted) {
+                        isGlobalSubmitted = true;
+                    } else {
+                        isGlobalSubmitted = false;
+                    }
+                    renderView();
+                    if (!isGlobalSubmitted) checkCompletion(); 
+                } else {
+                    initSpeakingTest();
+                    renderView();
+                }
+            } catch(e) {
+                console.error("Error loading submission", e);
+                initSpeakingTest();
+                renderView();
+            }
+        }
+
+        async function saveSubmission(userName, score) {
+            if (!user || !db) return null;
+            try {
+                // 1. Lưu bản nháp nội bộ của học sinh (Private)
+                const privateRef = doc(db, 'artifacts', appId, 'users', user.uid, 'submissions', 'vstep-b2');
+                await setDoc(privateRef, {
+                    userName: userName,
+                    score: score,
+                    studentAnswers: lessons[1].studentAnswers,
+                    speakingSessions: speakingTest.sessions,
+                    flashGameState: flashGame.state,
+                    isSubmitted: true,
+                    submittedAt: new Date().toISOString()
+                }, { merge: true });
+
+                // 2. Tạo một bản sao Công Khai để giáo viên xem qua Link (Public)
+                const publicCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'submissions');
+                const newPublicDocRef = doc(publicCollectionRef); // Tự sinh ID ngẫu nhiên
+                const shareId = newPublicDocRef.id;
+
+                await setDoc(newPublicDocRef, {
+                    userName: userName,
+                    score: score,
+                    studentAnswers: lessons[1].studentAnswers,
+                    speakingSessions: speakingTest.sessions,
+                    flashGameState: flashGame.state,
+                    submittedAt: new Date().toISOString()
+                });
+
+                return shareId;
+            } catch(e) {
+                console.error("Error saving submission", e);
+                return null;
+            }
+        }
+
+        // INIT KHI LOAD TRANG
+        window.onload = async () => {
+            // Kiểm tra xem có phải giáo viên đang mở link chấm bài không
+            const urlParams = new URLSearchParams(window.location.search);
+            const shareId = urlParams.get('shareId');
+
+            if (shareId) {
+                // NẾU LÀ GIÁO VIÊN: Khởi tạo DB nhưng không cần đăng nhập Auth, tải dữ liệu Public
+                if (db) {
+                    await loadSharedSubmission(shareId);
+                }
+            } else {
+                // NẾU LÀ HỌC SINH: Chạy luồng bình thường
+                if (auth) {
+                    await initAuth();
+                    onAuthStateChanged(auth, async (u) => {
+                        if (u) {
+                            user = u;
+                            await loadSubmission();
+                        } else {
+                            initSpeakingTest();
+                            renderView();
+                            checkCompletion();
+                        }
+                    });
+                } else {
+                    initSpeakingTest();
+                    renderView(); 
+                    checkCompletion();
+                }
+            }
+        };
+
+        // UI & LOGIC
+        function stopVoiceRecognition() {
+            if (speakingTest.activeSessionIndex !== -1) stopSpeakingTest();
+        }
+
+        function clearGameTimers() {
+            if(flashGame.timer) clearInterval(flashGame.timer);
+            if(flashGame.timeout) clearTimeout(flashGame.timeout);
+            stopVoiceRecognition();
+        }
+
+        function switchLesson(index) {
+            clearGameTimers(); 
+            currentLessonIndex = index;
+            renderView();
+            checkCompletion(); // Kiểm tra lại giao diện khi qua lại các tab
+        }
+
+        // Xử lý khi user bấm chọn đáp án
+        function handleRadioChange(questionIndex, value) {
+            if (isGlobalSubmitted || isTeacherView) return;
+            lessons[1].studentAnswers[questionIndex] = value;
+            checkCompletion();  // Kiểm tra kích hoạt nút
+            autoSaveProgress(); // Lưu ngầm
+        }
+
+        function initSpeakingTest() {
+            if(speakingTest.sessions.length === 3) return; // Đã có rồi thì không bốc lại
+            let shuffled = [...speakingTest.questionsList].sort(() => 0.5 - Math.random());
+            let selected = shuffled.slice(0, 3);
+            
+            speakingTest.sessions = selected.map(q => ({
+                question: q,
+                isRecording: false,
+                timeLeft: 15,
+                isCompleted: false,
+                transcript: ""
+            }));
+            speakingTest.activeSessionIndex = -1;
+        }
+
+        function renderView() {
+            const lesson = lessons[currentLessonIndex];
+            
+            document.querySelectorAll('.nav-pill').forEach((btn, i) => {
+                if(i === currentLessonIndex) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            document.getElementById('main-title').innerText = lesson.title;
+            document.getElementById('sub-title').innerText = lesson.sub;
+
+            const passageBox = document.getElementById('passage-content');
+            const contentBox = document.getElementById('content-box');
+            
+            if (lesson.type === "vocabulary") {
+                document.getElementById('left-heading').innerText = "TỪ VỰNG TRỌNG TÂM";
+                document.getElementById('right-title').innerText = "PHẦN LÀM BÀI";
+                
+                const buildVocabHTML = (wordsArray) => {
+                    let html = `<div class="grid grid-cols-1 gap-5">`;
+                    wordsArray.forEach((item) => {
+                        html += `
+                            <div class="p-6 border border-slate-100 rounded-3xl bg-white shadow-sm hover:shadow-md transition-all group">
+                                <div class="flex items-center flex-wrap gap-2 mb-4">
+                                    <span class="text-[1.35rem] font-bold text-[#312e81]">${item.w}</span>
+                                    <span class="text-slate-500 text-[1.25rem] font-normal ml-1">${item.p}</span>
+                                    <span class="text-[#e67e22] font-bold text-[1.25rem] ml-1">(${item.pos})</span>
+                                    <span class="text-[1.25rem] font-medium text-slate-800 ml-1">: ${item.m}</span>
+                                    <button onclick="playAudio('${item.w.replace(/'/g, "\\'")}')" class="ml-auto w-12 h-12 flex items-center justify-center bg-[#f3f4ff] group-hover:bg-[#e0e7ff] rounded-full text-[#4f46e5] transition-colors shrink-0" title="Nghe phát âm">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.56.276 2.56-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"/><path d="M15.932 7.757a.75.75 0 011.061 0 6 6 0 010 8.486.75.75 0 01-1.06-1.061 4.5 4.5 0 000-6.364.75.75 0 010-1.061z"/></svg>
+                                    </button>
+                                </div>
+                                <div class="pl-4 border-l-[3px] border-[#fde68a] text-[0.5rem] leading-relaxed">
+                                    <span class="font-bold text-[#e67e22] mr-1">Ví dụ:</span> 
+                                    <span class="text-[#475569]">${item.ex}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                    return html;
+                };
+
+                passageBox.innerHTML = buildVocabHTML(lesson.words);
+                renderFlashGameUI();
+
+            } else if (lesson.type === "speaking") {
+                document.getElementById('left-heading').innerText = "CÂU HỎI THẢO LUẬN";
+                document.getElementById('right-title').innerText = isGlobalSubmitted ? "KẾT QUẢ CHI TIẾT" : "MỤC KIỂM TRA";
+                passageBox.innerHTML = lesson.content;
+                renderSpeakingTestUI();
+
+            } else {
+                document.getElementById('left-heading').innerText = "NỘI DUNG HỌC TẬP";
+                document.getElementById('right-title').innerText = isGlobalSubmitted ? "KẾT QUẢ CHI TIẾT" : "PHẦN LÀM BÀI";
+                contentBox.innerHTML = ''; 
+                
+                passageBox.innerHTML = lesson.content.map((p, i) => 
+                    `<p><span class="font-bold text-indigo-950 mr-3 border-b-4 border-orange-500 text-xl">${String.fromCharCode(65 + i)}</span> ${p}</p>`
+                ).join('');
+
+                lesson.questions.forEach((item, i) => {
+                    const qType = item.type || lesson.type;
+                    const div = document.createElement('div');
+                    
+                    if (!isGlobalSubmitted) {
+                        div.className = "fade-in p-6 md:p-10 rounded-[2.5rem] border shadow-sm transition-all bg-white";
+                        div.innerHTML = `
+                            <span class="question-text text-xl font-bold">${i + 1}. ${item.q}</span>
+                            <div class="grid grid-cols-1 gap-3 mt-6 ml-2">
+                                ${item.options.map((opt, oi) => `
+                                    <label class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-2xl cursor-pointer hover:bg-indigo-50 hover:border-indigo-200 bg-white transition-all">
+                                        <input type="radio" name="q${i}" value="${String.fromCharCode(65 + oi)}" 
+                                            ${lesson.studentAnswers[i] === String.fromCharCode(65 + oi) ? 'checked' : ''} 
+                                            onchange="handleRadioChange(${i}, this.value)"
+                                            class="w-5 h-5 accent-indigo-600"> 
+                                        <span class="text-gray-800 text-base font-bold">${String.fromCharCode(65 + oi)}. ${opt.charAt(0).toUpperCase() + opt.slice(1)}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else {
+                        // KẾT QUẢ CHI TIẾT SAU KHI NỘP BÀI
+                        div.className = "fade-in bg-white p-6 md:p-10 rounded-[2.5rem] border border-indigo-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] mb-8";
+                        const studentAns = lesson.studentAnswers[i];
+                        const isCorrect = studentAns === item.ans;
+
+                        let optionsHtml = item.options.map((opt, oi) => {
+                            const letter = String.fromCharCode(65 + oi);
+                            const isUserChoice = studentAns === letter;
+                            const isCorrectChoice = item.ans === letter;
+
+                            let containerClasses = "flex items-center gap-4 p-4 border-2 rounded-2xl transition-all ";
+                            let textClasses = "text-[1.1rem] font-medium ";
+                            let radioHtml = `<input type="radio" disabled class="w-5 h-5 opacity-40">`;
+
+                            if (isCorrectChoice) {
+                                containerClasses += "border-green-400 bg-green-50 shadow-sm";
+                                textClasses += "text-green-800 font-bold";
+                                radioHtml = `<input type="radio" disabled checked class="w-5 h-5 accent-green-600">`; 
+                            } else if (isUserChoice && !isCorrectChoice) {
+                                containerClasses += "border-red-300 bg-red-50/70";
+                                textClasses += "text-red-500 line-through decoration-2 opacity-90";
+                                radioHtml = `<input type="radio" disabled checked class="w-5 h-5 accent-red-500">`;
+                            } else {
+                                containerClasses += "border-slate-100 bg-slate-50/50 opacity-60";
+                                textClasses += "text-slate-500";
+                            }
+
+                            return `
+                                <div class="${containerClasses}">
+                                    ${radioHtml}
+                                    <span class="${textClasses}">${letter}. ${opt.charAt(0).toUpperCase() + opt.slice(1)}</span>
+                                </div>
+                            `;
+                        }).join('');
+
+                        div.innerHTML = `
+                            <div class="flex items-start gap-4 mb-6">
+                                <div class="mt-0.5 shrink-0 bg-white rounded-full">
+                                    ${isCorrect 
+                                        ? `<svg class="w-8 h-8 text-green-500 bg-green-50 rounded-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`
+                                        : `<svg class="w-8 h-8 text-red-500 bg-red-50 rounded-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>`
+                                    }
+                                </div>
+                                <h3 class="text-[1.3rem] font-bold text-slate-800 leading-snug">Question ${i + 1}: ${item.ans}. ${item.options[item.ans.charCodeAt(0)-65]}</h3>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 gap-3 ml-12 mb-6">
+                                ${optionsHtml}
+                            </div>
+
+                            <div class="ml-12 mt-6 bg-indigo-50/70 border-l-[6px] border-indigo-500 p-5 py-4 rounded-r-xl">
+                                <div class="text-indigo-950 font-medium text-base leading-relaxed">${item.exp}</div>
+                            </div>
+                        `;
+                    }
+                    contentBox.appendChild(div);
+                });
+            }
+
+            // Quản lý hiển thị thanh Footer Nộp bài / Kết quả
+            const inputArea = document.getElementById('input-area');
+            const resultStatus = document.getElementById('result-status');
+            
+            if (isGlobalSubmitted) {
+                if(inputArea) inputArea.classList.add('hidden');
+                if(resultStatus) {
+                    resultStatus.classList.remove('hidden');
+                    resultStatus.classList.add('flex');
+                    
+                    let correctCount = 0;
+                    lessons[1].questions.forEach((q, i) => {
+                        if (lessons[1].studentAnswers[i] === q.ans) correctCount++;
+                    });
+                    const total = lessons[1].questions.length;
+                    
+                    const nameVal = document.getElementById('user-name') ? document.getElementById('user-name').value : "Học viên";
+                    document.getElementById('display-user-name').innerText = nameVal || "Học viên";
+                    document.getElementById('display-score').innerText = `${correctCount} / ${total}`;
+                }
+            } else {
+                if(inputArea) inputArea.classList.remove('hidden');
+                if(resultStatus) {
+                    resultStatus.classList.add('hidden');
+                    resultStatus.classList.remove('flex');
+                }
+            }
+        }
+
+        async function handleGlobalSubmit() {
+            if (isGlobalSubmitted || isTeacherView) return;
+
+            const submitBtn = document.getElementById('global-submit-btn');
+            if (submitBtn && submitBtn.disabled) {
+                alert("Bạn cần hoàn thành Bài tập Từ vựng và tất cả các câu Đọc hiểu trước khi nộp bài!");
+                return;
+            }
+
+            const nameInput = document.getElementById('user-name');
+            const nameError = document.getElementById('name-error');
+            const name = nameInput ? nameInput.value.trim() : "";
+            
+            if(!name) { 
+                if(nameError) nameError.classList.remove('hidden'); 
+                if(nameInput) nameInput.focus(); 
+                return; 
+            } else {
+                if(nameError) nameError.classList.add('hidden'); 
+            }
+
+            // Đổi nút thành trạng thái Đang xử lý
+            submitBtn.innerText = "ĐANG NỘP BÀI...";
+            submitBtn.disabled = true;
+
+            // Tính điểm số Đọc
+            let correctCount = 0;
+            lessons[1].questions.forEach((q, i) => {
+                if (lessons[1].studentAnswers[i] === q.ans) correctCount++;
+            });
+            
+            // Lưu chốt dữ liệu lên Firebase Database và lấy Share ID
+            const shareId = await saveSubmission(name, correctCount);
+
+            // Tạo Link Chia sẻ
+            const baseURL = window.location.origin + window.location.pathname;
+            const shareLink = shareId ? `${baseURL}?shareId=${shareId}` : "Lỗi khi tạo link chia sẻ";
+
+            // -- TẠO NỘI DUNG CHI TIẾT ĐỂ GỬI QUA GOOGLE APPS SCRIPT --
+            let detailsHtml = "<h4>👉 Phần Đọc Hiểu:</h4><ul style='list-style-type: none; padding: 0;'>";
+            lessons[1].questions.forEach((q, i) => {
+                let stuAns = lessons[1].studentAnswers[i] || "Trống";
+                let isCorrect = stuAns === q.ans;
+                detailsHtml += `<li style="margin-bottom: 5px; padding: 5px; background: ${isCorrect ? '#ecfdf5' : '#fef2f2'}; border-left: 3px solid ${isCorrect ? '#10b981' : '#ef4444'};">Câu ${i+1}: Chọn <b>${stuAns}</b> - Đáp án chuẩn: <b>${q.ans}</b> - ${isCorrect ? "✅ ĐÚNG" : "❌ SAI"}</li>`;
+            });
+            detailsHtml += "</ul><br><h4>👉 Phần Kiểm Tra Nói:</h4><ul style='list-style-type: none; padding: 0;'>";
+            speakingTest.sessions.forEach((s, i) => {
+                detailsHtml += `<li style="margin-bottom: 10px; padding: 10px; background: #f8fafc; border-radius: 5px;"><b>Câu ${i+1}:</b> ${s.question}<br><i style="color: #64748b;">Transcript:</i> <span style="color: #312e81;">${s.transcript || "(Học viên chưa thu âm / Không có giọng nói)"}</span></li>`;
+            });
+            detailsHtml += "</ul>";
+
+            // =========================================================================
+            // BƯỚC QUAN TRỌNG: ĐIỀN LINK GOOGLE APPS SCRIPT CỦA BẠN VÀO BÊN DƯỚI
+            // =========================================================================
+            const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxmh1ToCN-YMRV_LeqYw0axsdupLz2i4-fEN2VXKFOYKVYBD0WS4WNbtc_tpu--wVn4/exec"; 
+
+            if (GAS_WEB_APP_URL === "ĐIỀN_LINK_WEB_APP_CỦA_BẠN_VÀO_ĐÂY" || GAS_WEB_APP_URL.includes("AKfycbzDlqFq08Qv")) {
+                alert("LỖI: Bạn chưa thay thế đường link Google Apps Script! Vui lòng copy link Web App dán vào biến GAS_WEB_APP_URL trong code.");
+                submitBtn.innerText = "NỘP TOÀN BỘ BÀI LÀM";
+                submitBtn.disabled = false;
+                return;
+            }
+
+            // Đánh dấu đã nộp bài sau khi qua các bước kiểm tra
+            isGlobalSubmitted = true;
+
+            // Xử lý gửi email bằng Web App (Thêm mode: "no-cors" để tránh bị trình duyệt chặn)
+            try {
+                fetch(GAS_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        student_name: name,
+                        score: `${correctCount}/8`,
+                        test_name: "VSTEP B2 Education - Full Course",
+                        share_link: shareLink,
+                        details_html: detailsHtml
+                    })
+                }).then(() => console.log("Yêu cầu gửi email đã chuyển tới hệ thống."));
+            } catch(e) {
+                console.error("Lỗi khi gửi báo cáo tới GAS:", e);
+            }
+
+            renderView();
+            const resStatus = document.getElementById('result-status');
+            if(resStatus) resStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ==========================================
+        // LOGIC KIỂM TRA NÓI (SPEECH RECOGNITION)
+        // ==========================================
+        function renderSpeakingTestUI() {
+            const contentBox = document.getElementById('content-box');
+            let html = '<div class="space-y-8 pb-10">'; 
+            
+            speakingTest.sessions.forEach((session, idx) => {
+                const isLocked = session.isCompleted || isGlobalSubmitted || isTeacherView;
+                
+                html += `
+                    <div class="flex flex-col bg-white border border-slate-200 rounded-[2rem] shadow-sm overflow-hidden fade-in relative">
+                        <div class="bg-indigo-50/50 p-6 border-b border-indigo-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                            <div class="flex flex-col max-w-[70%]">
+                                <span class="text-xs font-bold uppercase tracking-wider text-orange-500 mb-1">Câu hỏi kiểm tra ${idx + 1}</span>
+                                <h4 class="font-extrabold text-[#312e81] text-xl leading-snug">${session.question}</h4>
+                            </div>
+                            <div class="flex items-center gap-3 shrink-0">
+                                <!-- Nút Ghi Âm -->
+                                <button id="record-btn-${idx}" onclick="toggleSpeakingRecord(${idx})" ${isLocked ? 'disabled' : ''} class="flex items-center gap-2 ${isLocked ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : (session.isRecording ? 'bg-red-50 text-red-600 border-red-200 recording-pulse' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50')} text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm border transition-all">
+                                    <svg class="w-5 h-5 ${isLocked ? 'text-slate-400' : (session.isRecording ? 'text-red-500' : 'text-slate-400')}" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                                    <span>${isTeacherView || isGlobalSubmitted ? 'Đã khóa' : (session.isCompleted ? 'Đã hoàn thành' : (session.isRecording ? 'Đang thu âm...' : 'Ghi âm ngay'))}</span>
+                                </button>
+
+                                <!-- Đồng hồ tính giờ -->
+                                <div class="flex items-center gap-1.5 border border-[#fed7aa] text-[#c8632e] bg-[#fffcf5] px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span id="speaking-timer-${idx}">${session.timeLeft}s</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-grow flex flex-col relative bg-slate-50/30">
+                            <span class="absolute top-8 left-8 text-xs font-bold uppercase tracking-wider text-slate-400 z-10 bg-white px-2">Kết quả bài kiểm tra nói (Tự động điền)</span>
+                            <textarea id="speaking-transcript-${idx}" readonly class="w-full min-h-[120px] p-6 pt-10 border-2 border-slate-200 rounded-2xl resize-y focus:outline-none text-slate-800 text-[1.15rem] leading-relaxed placeholder-slate-300 bg-white transition-colors cursor-default" placeholder="${isTeacherView && !session.transcript ? 'Học viên không thu âm câu này.' : 'Hãy bấm Ghi âm và trả lời câu hỏi bằng Tiếng Anh. Nội dung bạn nói sẽ được nhận diện tự động và hiển thị ở đây...'}">${session.transcript}</textarea>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            contentBox.innerHTML = html;
+        }
+
+        function toggleSpeakingRecord(idx) {
+            if (isGlobalSubmitted || isTeacherView) return;
+            if (speakingTest.activeSessionIndex === idx) {
+                stopSpeakingTest();
+            } else {
+                if (speakingTest.activeSessionIndex !== -1) {
+                    stopSpeakingTest(); 
+                }
+                startSpeakingTest(idx);
+            }
+        }
+
+        function startSpeakingTest(idx) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Trình duyệt của bạn không hỗ trợ nhận diện giọng nói. Vui lòng sử dụng Google Chrome hoặc Edge.");
+                return;
+            }
+
+            speakingTest.activeSessionIndex = idx;
+            let session = speakingTest.sessions[idx];
+            session.isRecording = true;
+            session.timeLeft = 15;
+            session.transcript = "";
+
+            renderSpeakingTestUI();
+
+            speakingTest.timerId = setInterval(() => {
+                session.timeLeft--;
+                const tEl = document.getElementById(`speaking-timer-${idx}`);
+                if(tEl) tEl.innerText = `${session.timeLeft}s`;
+
+                if (session.timeLeft <= 0) {
+                    stopSpeakingTest();
+                }
+            }, 1000);
+
+            speakingTest.recognition = new SpeechRecognition();
+            speakingTest.recognition.lang = 'en-US'; 
+            speakingTest.recognition.interimResults = true; 
+            speakingTest.recognition.continuous = true;
+
+            speakingTest.recognition.onresult = (event) => {
+                let finalTranscript = '';
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) finalTranscript += event.results[i][0].transcript;
+                    else interimTranscript += event.results[i][0].transcript;
+                }
+                session.transcript = finalTranscript + interimTranscript;
+                const textArea = document.getElementById(`speaking-transcript-${idx}`);
+                if (textArea) textArea.value = session.transcript;
+            };
+
+            speakingTest.recognition.onerror = (event) => {
+                if (event.error === 'not-allowed') {
+                    alert("Vui lòng cấp quyền sử dụng Micro cho trình duyệt.");
+                    stopSpeakingTest();
+                }
+            };
+            try { speakingTest.recognition.start(); } catch(e) {}
+        }
+
+        function stopSpeakingTest() {
+            if (speakingTest.activeSessionIndex === -1) return;
+            let session = speakingTest.sessions[speakingTest.activeSessionIndex];
+            session.isRecording = false;
+            session.isCompleted = true; // Đánh dấu thu âm xong câu này
+            
+            if (speakingTest.timerId) clearInterval(speakingTest.timerId);
+            if (speakingTest.recognition) {
+                try { speakingTest.recognition.stop(); } catch(e){}
+            }
+            if(session.timeLeft < 0) session.timeLeft = 0;
+            speakingTest.activeSessionIndex = -1;
+            
+            renderSpeakingTestUI(); 
+            autoSaveProgress();  // Lưu ngầm kết quả sau mỗi câu
+        }
+
+        // ==========================================
+        // LOGIC GAME "KIỂM TRA PHẢN XẠ NHANH"
+        // ==========================================
+        function renderFlashGameUI() {
+            const contentBox = document.getElementById('content-box');
+            if (flashGame.state === 'start' || flashGame.state === 'finished') {
+                contentBox.innerHTML = `
+                    <div class="flex flex-col items-center justify-center bg-[#fffcf5] border-2 border-orange-100/50 rounded-[2.5rem] p-10 md:p-14 text-center shadow-sm w-full max-w-3xl mx-auto mt-10">
+                        <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mb-8 shadow-[0_2px_15px_rgba(0,0,0,0.04)] border border-orange-50 text-[#c8632e]">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-[#0f172a] mb-6 tracking-tight">${flashGame.state === 'finished' ? 'Hoàn thành bài tập!' : 'Kiểm tra phản xạ nhanh'}</h2>
+                        <p class="text-[1.35rem] text-[#475569] mb-12 font-medium whitespace-nowrap">Trả lời nghĩa tiếng Anh của từ vựng trong vòng <strong class="text-[#c8632e]">4 giây</strong>.</p>
+                        <button onclick="initFlashGame()" class="bg-[#5850ec] text-white px-12 py-4 rounded-full font-bold text-xl hover:bg-indigo-700 hover:scale-105 transition-all shadow-lg">
+                            ${flashGame.state === 'finished' ? 'Chơi lại từ đầu' : 'Bắt đầu ngay'}
+                        </button>
+                    </div>`;
+            } else if (flashGame.state === 'transition') {
+                contentBox.innerHTML = `
+                    <div class="flex flex-col items-center justify-center bg-indigo-50 border-2 border-indigo-100 rounded-[2.5rem] p-10 md:p-14 text-center shadow-sm w-full max-w-2xl mx-auto mt-10 fade-in">
+                        <div class="text-6xl mb-6">🎉</div>
+                        <h2 class="text-3xl font-extrabold text-indigo-900 mb-4">Chúc mừng hoàn thành Round ${flashGame.round - 1}!</h2>
+                        <button onclick="startRound()" class="bg-[#c2410c] text-white px-10 py-4 rounded-full font-bold text-xl hover:bg-[#9a3412] mt-6 shadow-lg">Bắt đầu Round ${flashGame.round} (${flashGame.limits[flashGame.round - 1]} từ)</button>
+                    </div>`;
+            } else if (flashGame.state === 'playing') {
+                const currentWord = flashGame.words[flashGame.globalIndex];
+                let optionsHtml = flashGame.currentOptions.map((opt, idx) => {
+                    const letter = String.fromCharCode(65 + idx);
+                    let containerClasses = "border border-slate-200 rounded-2xl p-4 flex items-center gap-3 transition-colors";
+                    let radioClasses = "w-5 h-5 rounded-full border border-slate-300 shrink-0 flex items-center justify-center";
+                    let radioInner = "";
+
+                    if (flashGame.isRevealed) {
+                        containerClasses += " cursor-default";
+                        if (opt.isCorrect) {
+                            containerClasses = "border-green-500 bg-green-50 rounded-2xl p-4 flex items-center gap-3 transition-colors";
+                            radioClasses = "w-5 h-5 rounded-full bg-green-500 shrink-0 flex items-center justify-center";
+                            radioInner = `<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>`;
+                        } else if (idx === flashGame.selectedOptionIndex) {
+                            containerClasses = "border-red-500 bg-red-50 rounded-2xl p-4 flex items-center gap-3 transition-colors";
+                            radioClasses = "w-5 h-5 rounded-full bg-red-500 shrink-0 flex items-center justify-center";
+                            radioInner = `<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                        }
+                    } else {
+                        containerClasses += " cursor-pointer hover:bg-slate-50 hover:border-slate-300";
+                    }
+                    return `
+                        <div class="${containerClasses}" onclick="handleFlashOptionClick(${idx})">
+                            <div class="${radioClasses}">${radioInner}</div>
+                            <span class="text-[1.15rem] text-slate-800">${letter}. ${opt.word.w}</span>
+                        </div>`;
+                }).join('');
+
+                contentBox.innerHTML = `
+                    <div class="bg-white border rounded-[1.5rem] p-6 md:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] w-full max-w-3xl mx-auto mt-6 fade-in">
+                        <div class="flex justify-between items-center mb-10">
+                            <span class="font-bold text-slate-800 text-lg">Câu ${flashGame.wordsInCurrentRound + 1} / ${flashGame.limits[flashGame.round - 1]}</span>
+                            <div class="flex items-center gap-1.5 border border-[#fed7aa] text-[#c8632e] bg-[#fffcf5] px-4 py-1.5 rounded-full font-bold">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span id="flash-timer">${flashGame.timeLeft}s</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-normal text-center text-slate-800 mb-12">${currentWord.m.charAt(0).toUpperCase() + currentWord.m.slice(1)} (${currentWord.pos}) tiếng anh là ?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${optionsHtml}</div>
+                    </div>`;
+            }
+        }
+
+        function initFlashGame() {
+            clearGameTimers();
+            flashGame.allWordsPool = [...lessons[0].words];
+            let allWordsForPlay = [...lessons[0].words].sort((a, b) => b.w.length - a.w.length);
+            let selectedWords = allWordsForPlay.slice(0, 80).sort(() => Math.random() - 0.5);
+            flashGame.words = selectedWords;
+            flashGame.round = 1;
+            flashGame.globalIndex = 0;
+            startRound();
+        }
+
+        function generateOptionsForCurrentWord() {
+            const correctWord = flashGame.words[flashGame.globalIndex];
+            let options = [{ word: correctWord, isCorrect: true }];
+            let pool = flashGame.allWordsPool.filter(w => w.w !== correctWord.w).sort(() => Math.random() - 0.5);
+            for (let i = 0; i < 3; i++) if (pool[i]) options.push({ word: pool[i], isCorrect: false });
+            flashGame.currentOptions = options.sort(() => Math.random() - 0.5);
+        }
+
+        function startRound() {
+            flashGame.state = 'playing';
+            flashGame.wordsInCurrentRound = 0;
+            nextWord();
+        }
+
+        function nextWord() {
+            clearGameTimers();
+            if (flashGame.wordsInCurrentRound >= flashGame.limits[flashGame.round - 1]) {
+                if (flashGame.round < 3) { 
+                    flashGame.round++; 
+                    flashGame.state = 'transition'; 
+                } else { 
+                    flashGame.state = 'finished'; 
+                    checkCompletion(); // Kiểm tra nộp bài khi game xong
+                    autoSaveProgress(); // Lưu trạng thái
+                }
+                renderFlashGameUI();
+                return;
+            }
+            flashGame.timeLeft = 4;
+            flashGame.isRevealed = false;
+            flashGame.selectedOptionIndex = -1;
+            generateOptionsForCurrentWord();
+            renderFlashGameUI();
+
+            flashGame.timer = setInterval(() => {
+                flashGame.timeLeft--;
+                const timerEl = document.getElementById('flash-timer');
+                if(timerEl) timerEl.innerText = `${flashGame.timeLeft}s`;
+                if (flashGame.timeLeft <= 0) { clearInterval(flashGame.timer); revealAnswer(); }
+            }, 1000);
+        }
+
+        function handleFlashOptionClick(index) {
+            if (flashGame.isRevealed) return;
+            flashGame.selectedOptionIndex = index;
+            clearInterval(flashGame.timer);
+            revealAnswer();
+        }
+
+        function revealAnswer() {
+            flashGame.isRevealed = true;
+            renderFlashGameUI();
+            playAudio(flashGame.words[flashGame.globalIndex].w.replace(/'/g, "\\'"));
+            flashGame.timeout = setTimeout(() => {
+                flashGame.globalIndex++;
+                flashGame.wordsInCurrentRound++;
+                nextWord();
+            }, 1500);
+        }
+
+        // --- CÀI ĐẶT THANH KÉO (DRAG BAR) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const resizer = document.getElementById('drag-bar');
+            const leftSide = document.getElementById('left-column');
+            let x = 0, leftWidth = 0;
+            const mouseMoveHandler = e => {
+                const dx = e.clientX - x;
+                const newLeftWidth = ((leftWidth + dx) / resizer.parentNode.getBoundingClientRect().width) * 100;
+                if (newLeftWidth > 20 && newLeftWidth < 80) {
+                    leftSide.style.width = `${newLeftWidth}%`;
+                    leftSide.style.flex = 'none';
+                    leftSide.classList.remove('lg:w-1/2');
+                }
+            };
+            const mouseUpHandler = () => {
+                document.removeEventListener('mousemove', mouseMoveHandler);
+                document.removeEventListener('mouseup', mouseUpHandler);
+                document.body.style.userSelect = ''; document.body.style.cursor = '';
+            };
+            if(resizer) {
+                resizer.addEventListener('mousedown', e => {
+                    x = e.clientX; leftWidth = leftSide.getBoundingClientRect().width;
+                    document.addEventListener('mousemove', mouseMoveHandler);
+                    document.addEventListener('mouseup', mouseUpHandler);
+                    document.body.style.userSelect = 'none'; document.body.style.cursor = 'col-resize';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
